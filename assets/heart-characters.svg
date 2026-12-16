@@ -78,14 +78,14 @@
 <!-- Jealousy -->
 <g transform="translate(1045 92)">
  <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#91a07a"/>
+ <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#8b7180"/>
  <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
  <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q22 55 88 44 Q151 49 150 115 Q125 81 99 84 Q62 76 32 115Z" fill="#5d6244"/>
- <path d="M54 122 L79 117 M101 117 L126 122" stroke="#48503e" stroke-width="5" stroke-linecap="round"/>
- <circle cx="70" cy="137" r="6" fill="#30382e"/><circle cx="111" cy="137" r="6" fill="#30382e"/>
+ <path d="M32 115 Q22 55 88 44 Q151 49 150 115 Q125 81 99 84 Q62 76 32 115Z" fill="#51434d"/>
+ <path d="M54 122 L79 117 M101 117 L126 122" stroke="#51434d" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="70" cy="137" r="6" fill="#302a30"/><circle cx="111" cy="137" r="6" fill="#30382e"/>
  <path d="M77 165 Q90 157 103 165" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#66764c">JEALOUSY</text>
+ <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#67505f">JEALOUSY</text>
 </g>
 <!-- Wisdom -->
 <g transform="translate(1230 88)">

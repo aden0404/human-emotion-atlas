@@ -60,7 +60,31 @@ function printAtlas(mode) {
 window.addEventListener('afterprint', () => document.body.classList.remove('print-story-only','print-learning-pack'));
 </script>
 
-</head>
+<style id="reading-tools-styles">
+.reading-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;margin:0 0 8px;background:#edf2ee;border:1px solid #d7e1da;border-radius:14px;position:sticky;top:8px;z-index:20}
+.reading-tools-title{font-weight:800;color:#405f54;margin-right:5px}
+.reading-tools button,.popup-actions button{border:1px solid #c6d3cb;background:#fff;color:#334b40;border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.reading-tools button[aria-pressed="true"]{background:#55756b;color:#fff;border-color:#55756b}
+.reading-hint{font-size:12px;color:var(--muted);margin:4px 2px 14px}
+#stories.reading-bold .chapter-body{font-weight:650}
+#stories.reading-spaced .chapter-body p,#stories.reading-spaced .chapter-body li{line-height:2;letter-spacing:.015em;margin-bottom:1em}
+#stories .chapter-body .story{font-size:var(--reading-size,1rem);line-height:1.8}
+#stories .chapter-body .story p{margin:0 0 1em}
+.word-popup{position:fixed;z-index:1000;right:22px;bottom:22px;width:min(360px,calc(100vw - 32px));background:#fff;border:1px solid #cbd8d0;border-radius:16px;padding:18px;box-shadow:0 12px 40px #1e332522;color:#263b35}
+.word-popup[hidden],.saved-words-panel[hidden],.reading-ruler[hidden]{display:none}
+.popup-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:#55756b}
+.word-popup h3{font-size:23px;margin:5px 28px 8px 0}
+.word-popup p{margin:7px 0}
+.popup-example{background:#f1f5f2;border-radius:9px;padding:9px;font-size:13px}
+.popup-close{position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:24px;cursor:pointer;color:#52665d}
+.popup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.saved-words-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0 14px}
+.saved-word{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.saved-word b{color:#405f54}
+.reading-ruler{position:fixed;left:0;right:0;height:2.2em;top:35vh;z-index:900;pointer-events:none;background:#e9d77b30;border-top:2px solid #b79a39aa;border-bottom:2px solid #b79a39aa;box-shadow:0 0 0 100vmax #17231d18}
+@media(max-width:650px){.reading-tools{position:relative;top:auto}.reading-tools-title{width:100%}.reading-tools button{flex:1}.word-popup{right:12px;bottom:12px}}
+@media print{.reading-tools,.reading-hint,.word-popup,.saved-words-panel,.reading-ruler{display:none!important}}
+</style></head>
 <body><div class="shell"><aside class="side"><div class="brand">The Heart<br>Emotion Atlas</div><p class="tag">Stories • characters • vocabulary • self-understanding</p><nav class="nav">
 <button class="active" data-page="home">⌂ &nbsp; Home</button><button data-page="characters">◉ &nbsp; Characters</button><button data-page="studio">🎭 &nbsp; Expression studio</button><button data-page="stories">▤ &nbsp; Stories</button><button data-page="library">✧ &nbsp; Emotion library</button><button data-page="quiz">✓ &nbsp; Quizzes</button><button data-page="journal">✎ &nbsp; My notes</button></nav><small>A personal learning space<br>Saved progress stays in this browser.</small></aside>
 <main class="main story-print-area"><div class="top"><div><div class="eyebrow">Explore the world of feelings</div><div class="h1" id="pageTitle">Welcome to your Emotion Atlas</div><div class="sub" id="pageSub">Understand the shades of human emotion through stories, memorable characters, facial expressions and simple activities.</div></div><span class="pill">Your learning space</span></div>
@@ -70,7 +94,25 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 </section>
 <section id="characters" class="page hidden"><div class="section"><h2>Meet the inner cast</h2><p class="sub">These are imaginative characters representing emotional processes—not literal beings inside the brain.</p><div class="grid" id="cast"></div></div></section>
 <section id="studio" class="page hidden"><div class="section"><h2>Expression studio</h2><p class="sub">Choose an emotion and intensity to see a playful character portrait and learn the facial cues. Expressions vary between people; these are illustrative, not diagnostic.</p><div class="card"><label for="emotionPick"><b>Choose an emotion</b></label><select id="emotionPick" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0 18px;font:inherit"><option value="joy">Joy</option><option value="sadness">Sadness</option><option value="anger">Anger</option><option value="fear">Fear</option><option value="surprise">Surprise</option><option value="disgust">Disgust</option><option value="anxiety">Anxiety</option><option value="relief">Relief</option><option value="confusion">Confusion</option><option value="pride">Pride</option></select><label for="intensity"><b>Intensity: <span id="intensityValue">5</span>/10</b></label><input id="intensity" type="range" min="1" max="10" value="5" style="width:100%;accent-color:var(--accent)"><div id="faceCard" class="card" style="margin-top:18px;text-align:center;background:linear-gradient(140deg,#f4f0ff,#fff)"><div id="faceEmoji" style="font-size:100px;line-height:1.5">😊</div><h3 id="faceName">Joy</h3><p id="faceCue">Softened eyes, raised cheeks and a genuine smile.</p><p id="faceVoice" style="font-style:italic;margin-top:12px">“Something good is happening!”</p></div></div><div class="card" style="margin-top:15px"><h3>What might the body communicate?</h3><p id="bodyCue">Open posture, relaxed shoulders and energetic movement.</p></div></div></section>
-<section id="stories" class="page hidden"><div class="section"><details class="chapter" id="episode-1"><summary><b>Episode 1 · The Control Room</b><span class="note"> Click to collapse / expand</span></summary><div class="chapter-body"><h2>Episode 1 · The Control Room</h2><div class="story"><p>Ali wakes late. Inside his mind, Anxiety presses the emergency button. “We're late! The whole day is ruined!” Anger complains, Joy tries to cheer everyone up, and Sadness wishes for five more minutes in bed.</p><div class="quote"><b>Wisdom:</b> “We have a problem, but shouting won't solve it. Let's help Ali get ready.”</div><p>Later, Ali sees his neighbour's new car. Jealousy appears and says, “Why does everyone else get better opportunities?” Wisdom replies, “That feeling may tell us something about what we want, but constant comparison won't make us happier.”</p></div>
+<section id="stories" class="page hidden"><div class="reading-tools no-print" role="region" aria-label="Reading tools">
+  <div class="reading-tools-title">Reading tools</div>
+  <button type="button" id="fontDown" aria-label="Decrease text size">A−</button>
+  <button type="button" id="fontUp" aria-label="Increase text size">A+</button>
+  <button type="button" id="boldToggle" aria-pressed="false">Bold text</button>
+  <button type="button" id="spacingToggle" aria-pressed="false">More spacing</button>
+  <button type="button" id="rulerToggle" aria-pressed="false">Reading ruler</button>
+  <button type="button" id="readAloud">▶ Read aloud</button>
+  <button type="button" id="stopReading">■ Stop</button>
+  <button type="button" id="vocabToggle">My words <span id="savedWordCount">0</span></button>
+</div>
+<div id="savedWordsPanel" class="saved-words-panel no-print" hidden><b>My vocabulary collection</b><div id="savedWordsList">Words you save while reading will appear here.</div></div>
+<div id="wordPopup" class="word-popup no-print" role="dialog" aria-live="polite" hidden>
+  <button type="button" class="popup-close" id="popupClose" aria-label="Close">×</button>
+  <div class="popup-label">WORD EXPLORER</div><h3 id="popupWord"></h3><p id="popupMeaning"></p><p class="popup-example" id="popupExample"></p>
+  <div class="popup-actions"><button type="button" id="speakWord">🔊 Hear word</button><button type="button" id="saveWord">＋ Save word</button></div>
+</div>
+<div id="readingRuler" class="reading-ruler no-print" hidden aria-hidden="true"><span></span></div>
+<p class="reading-hint no-print">Tip: Click a word in a story to explore its meaning.</p><div class="section"><details class="chapter" id="episode-1"><summary><b>Episode 1 · The Control Room</b><span class="note"> Click to collapse / expand</span></summary><div class="chapter-body"><h2>Episode 1 · The Control Room</h2><div class="story"><p>Ali wakes late. Inside his mind, Anxiety presses the emergency button. “We're late! The whole day is ruined!” Anger complains, Joy tries to cheer everyone up, and Sadness wishes for five more minutes in bed.</p><div class="quote"><b>Wisdom:</b> “We have a problem, but shouting won't solve it. Let's help Ali get ready.”</div><p>Later, Ali sees his neighbour's new car. Jealousy appears and says, “Why does everyone else get better opportunities?” Wisdom replies, “That feeling may tell us something about what we want, but constant comparison won't make us happier.”</p></div>
 <div class="card"><h3>Explore the story</h3><p><b>Understand:</b> Which emotions appear when Ali wakes late? What does Jealousy say when Ali sees his neighbour's car?</p><p><b>Analyse:</b> How does Anxiety make a small problem seem bigger? Why does Wisdom suggest helping Ali get ready instead of shouting?</p><p><b>Evaluate:</b> Is Jealousy always harmful, or can it reveal something a person wants to achieve? Explain with an example.</p><p><b>Try it:</b> Write a short, helpful reply Wisdom could give to Anxiety.</p></div></div></details><details class="chapter" id="episode-2"><summary><b>Episode 2 · The Anger Explosion</b><span class="note"> Click to collapse / expand</span></summary><div class="chapter-body"><h2>Episode 2 · The Anger Explosion</h2><div class="story"><p>Ali has just cleaned his room when his younger brother scatters toys and spills water on the desk. Irritation appears first: “Oh, not again!” Annoyance joins in. Frustration grows when the glass spills.</p><div class="quote"><b>Frustration:</b> “Nothing ever goes right!”</div><p>Resentment brings up old incidents. Then Rage bursts in, demanding that Ali shout. Wisdom steps forward: “Being angry is not wrong. Hurting someone because we're angry is a choice.”</p><p>Ali pauses, takes a breath and asks his brother to help clean up. The feelings don't vanish, but Ali chooses how to respond.</p></div>
 <div class="card"><h3>Explore the story</h3><p><b>Understand:</b> What caused Ali to become irritated? What did he choose to do?</p><p><b>Analyse:</b> How are irritation, annoyance, frustration and resentment different? Why can remembering old incidents increase resentment?</p><p><b>Evaluate:</b> Was Ali's response more helpful than shouting? Explain the likely consequences of both choices.</p><p><b>Try it:</b> Write two sentences Ali could use to explain his feelings respectfully to his brother.</p></div></div></details><details class="chapter" id="episode-3"><summary><b>Episode 3 · The Many Faces of Sadness</b><span class="note"> Click to collapse / expand</span></summary><div class="chapter-body"><h2>Episode 3 · The Many Faces of Sadness</h2><div class="story"><p>Ali prepared carefully for a presentation at work. He practised, checked his slides and arrived early. But during the meeting, another colleague was chosen to lead the project.</p><p>A small grey-blue character appeared: Disappointment. Its shoulders drooped and its mouth turned down.</p><div class="quote"><b>Disappointment:</b> “I really hoped this would be my chance.”</div><p>Then Loneliness arrived. It sat beside Ali and whispered, “Nobody seems to notice how hard you're trying.” Ali felt isolated, even though people were nearby.</p><p>Later, he remembered his late father’s encouragement. A deeper sadness rose: Grief. It did not mean he was weak; it reflected how much that relationship mattered.</p><div class="quote"><b>Wisdom:</b> “We can make room for sadness without letting it tell us the whole story. One setback does not define our future.”</div><p>Ali called a friend, talked about the disappointment and made a plan to ask his manager for feedback. The sadness did not vanish instantly, but it became easier to carry.</p></div>
 <div class="card"><h3>Explore the story</h3><p><b>Understand:</b> Why was Ali disappointed? Which memories brought grief?</p><p><b>Analyse:</b> How is loneliness different from being physically alone? Why did speaking to a friend help Ali?</p><p><b>Evaluate:</b> Do you agree that one setback does not define a person's future? Support your view.</p><p><b>Try it:</b> Write a supportive message a friend could send Ali.</p></div></div></details><div class="note">Stories are fictional learning tools. Facial expressions and body language vary from person to person.</div></div>
@@ -303,4 +345,84 @@ const oldShowPage=showPage;showPage=function(id){oldShowPage(id);if(id==='quiz')
 const oldCheck=document.getElementById('check').onclick;document.getElementById('check').onclick=()=>{oldCheck();if(!completed.includes('quiz1')){completed.push('quiz1');localStorage.setItem(progressKey,JSON.stringify(completed))}updateProgress()};
 document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed.includes('journal')){completed.push('journal');localStorage.setItem(progressKey,JSON.stringify(completed))}});updateProgress();
 
+
+// Accessible story-reading tools
+(()=>{
+ const root=document.getElementById('stories');
+ if(!root)return;
+ let readingSize=1, activeWord='';
+ const glossary={
+  anxiety:['A feeling of worry or unease about something that might happen.','Ali felt anxiety before speaking to the group.'],
+  jealousy:['An unhappy feeling that can arise when we want something another person has.','Jealousy made Ali compare his life with his neighbour’s.'],
+  irritation:['A mild feeling of annoyance when something bothers you.','The noise caused irritation while Ali was studying.'],
+  annoyance:['A feeling of displeasure because something is bothersome.','Ali felt annoyance when his brother scattered the toys.'],
+  frustration:['The upset feeling that arises when something prevents you from reaching a goal.','She felt frustration when the model would not stay upright.'],
+  resentment:['A lasting feeling of bitterness about something that seems unfair.','Resentment grew because Ali felt his effort was ignored.'],
+  indignation:['Anger caused by something you believe is unfair or wrong.','He felt indignation when the rules were not applied fairly.'],
+  compassion:['Noticing someone’s difficulty and wanting to help.','Compassion encouraged Ali to help Rafi.'],
+  empathy:['Trying to understand how another person may feel.','Empathy helped Ali imagine why Rafi felt embarrassed.'],
+  embarrassment:['An uncomfortable feeling when you think others notice an awkward moment or mistake.','Rafi felt embarrassment when his lunch spilled.'],
+  inclusion:['Making sure someone feels welcome and part of a group.','Inviting Rafi to sit with them showed inclusion.'],
+  disappointment:['Sadness when something does not happen as you hoped.','Ali felt disappointment when his work was not mentioned.'],
+  loneliness:['A sad feeling of being disconnected or left out.','Someone can feel loneliness even when other people are nearby.'],
+  melancholy:['A quiet, thoughtful and sometimes lasting sadness.','The old photograph gave him a feeling of melancholy.'],
+  grief:['Deep sadness after an important loss.','People may experience grief in different ways.'],
+  impulsive:['Done suddenly, without thinking carefully about what may happen next.','Sending an angry message immediately could be impulsive.'],
+  hover:['To stay close to something, often without touching or deciding.','His finger seemed to hover above the send button.'],
+  genuine:['Real, sincere and honest.','She gave a genuine apology.'],
+  consequences:['The results or effects of an action or decision.','Words can have consequences for friendships.'],
+  suspicion:['A feeling that something may be wrong, without being certain.','Suspicion is not the same as proof.'],
+  evidence:['Facts or information that help show whether something is true.','The note was evidence that the model had been moved.'],
+  accusation:['A statement that someone has done something wrong.','An accusation should not be made without checking the facts.'],
+  reluctant:['Not willing or not eager to do something.','He was reluctant to speak in front of the class.'],
+  amends:['Actions taken to repair harm or show that you are sorry.','She tried to make amends by helping fix the mistake.'],
+  conclusion:['A judgement reached after thinking about information.','They reached a conclusion after checking the evidence.'],
+  courage:['The ability to do what is right even when it feels difficult.','It took courage to speak honestly.'],
+  shame:['A painful feeling that can make someone think they are bad or unworthy.','A mistake does not mean a person should feel shame about who they are.'],
+  guilt:['A feeling that can arise when you believe you have done something wrong.','Guilt may encourage someone to apologise and make things right.'],
+  selfrespect:['Recognising that your feelings, needs and contributions have value.','Self-respect can help you speak firmly and kindly.'],
+  wisdom:['The ability to think carefully and make sensible choices.','Wisdom helped Ali pause before replying.'],
+  sustainable:['Able to continue over time without using up resources or causing unnecessary harm.','A sustainable city uses energy and materials thoughtfully.'],
+  renewable:['Naturally replaced, so it can be used again and again.','Wind is a renewable source of energy.'],
+  resentment:['A lasting feeling of bitterness about unfair treatment.','Resentment can grow when a problem is never discussed.'],
+  isolated:['Feeling separated from others or left out.','He felt isolated even in a busy room.'],
+  expectation:['A belief about what you think will happen.','Her expectation was that the group would share the credit.']
+ };
+ const $=id=>document.getElementById(id);
+ const popup=$('wordPopup'), ruler=$('readingRuler');
+ function saved(){try{return JSON.parse(localStorage.getItem('atlasSavedWords')||'[]')}catch(e){return []}}
+ function renderSaved(){const words=saved();$('savedWordCount').textContent=words.length;$('savedWordsList').innerHTML=words.length?words.map(w=>'<div class="saved-word"><b>'+w.word+'</b> — '+w.meaning+'</div>').join(''):'No saved words yet. Click a word and choose “Save word”.'}
+ function showWord(word,anchor){
+  const key=word.toLowerCase().replace(/[^a-z]/g,'');
+  const item=glossary[key];
+  if(!item)return;
+  activeWord=word;
+  $('popupWord').textContent=word;
+  $('popupMeaning').textContent=item[0];
+  $('popupExample').textContent='Example: '+item[1];
+  popup.hidden=false;
+ }
+ root.addEventListener('click',e=>{
+  if(e.target.closest('button,a,summary,input,textarea,select'))return;
+  const sel=window.getSelection();let word='';
+  if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p&&p.offsetNode.nodeType===3){const t=p.offsetNode.textContent,o=p.offset;const m=t.slice(0,o).match(/[A-Za-z’'-]+$/),n=t.slice(o).match(/^[A-Za-z’'-]+/);word=(m?m[0]:'')+(n?n[0]:'')}}
+  else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r&&r.startContainer.nodeType===3){const t=r.startContainer.textContent,o=r.startOffset;const m=t.slice(0,o).match(/[A-Za-z’'-]+$/),n=t.slice(o).match(/^[A-Za-z’'-]+/);word=(m?m[0]:'')+(n?n[0]:'')}}
+  if(!word&&sel&&sel.toString().trim())word=sel.toString().trim().split(/\s+/)[0];
+  if(word)showWord(word,e);
+ });
+ $('popupClose').onclick=()=>popup.hidden=true;
+ $('speakWord').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(activeWord))}};
+ $('saveWord').onclick=()=>{const w=activeWord.toLowerCase().replace(/[^a-z]/g,'');const g=glossary[w];if(!g)return;const words=saved();if(!words.some(x=>x.word.toLowerCase()===activeWord.toLowerCase())){words.push({word:activeWord,meaning:g[0]});localStorage.setItem('atlasSavedWords',JSON.stringify(words))}renderSaved();$('saveWord').textContent='✓ Saved'};
+ $('vocabToggle').onclick=()=>{$('savedWordsPanel').hidden=!$('savedWordsPanel').hidden;renderSaved()};
+ $('fontDown').onclick=()=>{readingSize=Math.max(.85,readingSize-.1);root.style.setProperty('--reading-size',readingSize+'rem')};
+ $('fontUp').onclick=()=>{readingSize=Math.min(1.6,readingSize+.1);root.style.setProperty('--reading-size',readingSize+'rem')};
+ $('boldToggle').onclick=()=>{const on=root.classList.toggle('reading-bold');$('boldToggle').setAttribute('aria-pressed',on)};
+ $('spacingToggle').onclick=()=>{const on=root.classList.toggle('reading-spaced');$('spacingToggle').setAttribute('aria-pressed',on)};
+ $('rulerToggle').onclick=()=>{ruler.hidden=!ruler.hidden;$('rulerToggle').setAttribute('aria-pressed',!ruler.hidden)};
+ document.addEventListener('pointermove',e=>{if(!ruler.hidden)ruler.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-18))+'px'});
+ $('readAloud').onclick=()=>{if(!('speechSynthesis'in window)){alert('Read aloud is not supported by this browser.');return}speechSynthesis.cancel();const open=root.querySelector('details.chapter[open]');const target=open||root.querySelector('details.chapter');if(!target){return}const text=[...target.querySelectorAll('.chapter-body .story p, .chapter-body .story .quote')].map(x=>x.innerText).join('. ');const utter=new SpeechSynthesisUtterance(text);utter.rate=.9;speechSynthesis.speak(utter)};
+ $('stopReading').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&'speechSynthesis'in window)speechSynthesis.cancel()});
+ renderSaved();
+})();
 </script></body></html>

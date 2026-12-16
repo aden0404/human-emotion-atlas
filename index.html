@@ -29,7 +29,32 @@ input[type=radio]{accent-color:#55756b}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9ab5a7;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-.chapter{border:1px solid var(--line,#d9d5ce);border-radius:16px;margin:16px 0;background:var(--card,#fff);overflow:hidden}.chapter>summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}.chapter>summary::-webkit-details-marker{display:none}.chapter>summary:after{content:"＋";font-size:1.15rem;color:var(--muted,#68716d)}.chapter[open]>summary:after{content:"−"}.chapter-body{padding:4px 20px 20px}.chapter-body>.section{margin-top:8px}.chapter-body h2{margin-top:8px}.chapter-body .card{margin-top:14px}</style>
+.chapter{border:1px solid var(--line,#d9d5ce);border-radius:16px;margin:16px 0;background:var(--card,#fff);overflow:hidden}.chapter>summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}.chapter>summary::-webkit-details-marker{display:none}.chapter>summary:after{content:"＋";font-size:1.15rem;color:var(--muted,#68716d)}.chapter[open]>summary:after{content:"−"}.chapter-body{padding:4px 20px 20px}.chapter-body>.section{margin-top:8px}.chapter-body h2{margin-top:8px}.chapter-body .card{margin-top:14px}/* Warm, low-glare reading palette */
+:root{color-scheme:light;--ink:#343b36;--muted:#737a70;--paper:#f2f0e8;--card:#faf8f1;--line:#deddd2;--accent:#61786b;--soft:#e7e9df;--shadow:0 3px 14px #343b360c}
+body{background:#f2f0e8;color:#343b36}
+.side{background:#e7e8de;border-right:1px solid #d8d9ce}
+.nav button{color:#4d5d52}.nav button.active,.nav button:hover{background:#d6ddcf;color:#2f4438}
+.hero{background:#e5e9dc;border-color:#d6ddcf;color:#344238}.hero p{color:#59675b}
+.card,.story,.chapter{background:#faf8f1}
+.reading-tools{background:#e9e9df;border-color:#d8d9ce}
+.reading-tools button,.popup-actions button{background:#faf8f1;color:#3e5145;border-color:#d4d8ce}
+.word-popup{background:#faf8f1;color:#343b36;border-color:#d8d9ce}
+.popup-example{background:#eeeee5}
+.saved-words-panel{background:#faf8f1;border-color:#d8d9ce}
+.voice-label{font-size:12px;color:#59675b;font-weight:650}
+.reading-tools select{max-width:155px;border:1px solid #d1d6cc;background:#faf8f1;color:#344238;border-radius:9px;padding:8px;font:inherit;font-size:13px}
+.vocab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vocab-head p{margin:3px 0 0}
+.vocab-head button,.revision-card button{border:1px solid #cbd3c8;background:#e8ece3;color:#3d5547;border-radius:9px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.vocab-group{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.vocab-group h4{margin:0 0 6px;color:#526a59}
+.vocab-word{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e9e8df;font-size:13px}
+.vocab-word button{border:0;background:transparent;color:#65786b;text-decoration:underline;cursor:pointer}
+.revision-card{max-width:480px;margin:18px auto;padding:20px;border:1px solid #d8d9ce;border-radius:15px;background:#f3f1e8;text-align:center}
+.revision-card h3{font-size:26px;margin:12px 0}
+.revision-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:650px){.voice-label{display:none}.reading-tools select{flex:1;min-width:100px}}
+</style>
 <style id="print-story-styles">
 @media print {
   body.print-story-only * { visibility: hidden !important; }
@@ -101,11 +126,15 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
   <button type="button" id="boldToggle" aria-pressed="false">Bold text</button>
   <button type="button" id="spacingToggle" aria-pressed="false">More spacing</button>
   <button type="button" id="rulerToggle" aria-pressed="false">Reading ruler</button>
-  <button type="button" id="readAloud">▶ Read aloud</button>
+  <button type="button" id="readAloud">▶ Read aloud</button><label class="voice-label" for="voiceChoice">Voice</label><select id="voiceChoice" aria-label="Choose reading voice"><option value="">Naturalest available voice</option></select><label class="voice-label" for="voiceRate">Speed</label><select id="voiceRate"><option value="0.85">Gentle</option><option value="0.95" selected>Natural</option><option value="1.05">Brisk</option></select>
   <button type="button" id="stopReading">■ Stop</button>
   <button type="button" id="vocabToggle">My words <span id="savedWordCount">0</span></button>
 </div>
-<div id="savedWordsPanel" class="saved-words-panel no-print" hidden><b>My vocabulary collection</b><div id="savedWordsList">Words you save while reading will appear here.</div></div>
+<div id="savedWordsPanel" class="saved-words-panel no-print" hidden>
+ <div class="vocab-head"><div><b>My vocabulary collection</b><p class="note">Words are grouped by episode. Revisit them little by little.</p></div><button type="button" id="reviewWords">Start revision</button></div>
+ <div id="savedWordsList">Words you save while reading will appear here.</div>
+ <div id="revisionPanel" hidden><div class="revision-card"><div class="note" id="reviewProgress"></div><h3 id="reviewTerm">Word</h3><p id="reviewDefinition" hidden></p><button type="button" id="revealMeaning">Reveal meaning</button><div class="revision-actions" id="revisionActions" hidden><button type="button" id="reviewAgain">Practise again</button><button type="button" id="reviewKnown">I know this</button></div></div></div>
+</div>
 <div id="wordPopup" class="word-popup no-print" role="dialog" aria-live="polite" hidden>
   <button type="button" class="popup-close" id="popupClose" aria-label="Close">×</button>
   <div class="popup-label">WORD EXPLORER</div><h3 id="popupWord"></h3><p id="popupMeaning"></p><p class="popup-example" id="popupExample"></p>
@@ -391,7 +420,21 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
  const $=id=>document.getElementById(id);
  const popup=$('wordPopup'), ruler=$('readingRuler');
  function saved(){try{return JSON.parse(localStorage.getItem('atlasSavedWords')||'[]')}catch(e){return []}}
- function renderSaved(){const words=saved();$('savedWordCount').textContent=words.length;$('savedWordsList').innerHTML=words.length?words.map(w=>'<div class="saved-word"><b>'+w.word+'</b> — '+w.meaning+'</div>').join(''):'No saved words yet. Click a word and choose “Save word”.'}
+ function currentEpisode(){const d=root.querySelector('details.chapter[open]');return d?(d.querySelector('summary')?.innerText||d.id):'General vocabulary'}
+ function renderSaved(){
+  const words=saved();$('savedWordCount').textContent=words.length;
+  if(!words.length){$('savedWordsList').textContent='No saved words yet. Click a word and choose “Save word”.';return}
+  const groups={};words.forEach(w=>{const g=w.episode||'General vocabulary';(groups[g]??=[]).push(w)});
+  $('savedWordsList').innerHTML=Object.entries(groups).map(([g,items])=>'<div class="vocab-group"><h4>'+g+' · '+items.length+' words</h4>'+items.map(w=>'<div class="vocab-word"><span><b>'+w.word+'</b> — '+w.meaning+'</span><button type="button" data-review="'+w.word.replace(/"/g,'&quot;')+'">Practise</button></div>').join('')+'</div>').join('');
+ }
+ let reviewQueue=[],reviewIndex=0;
+ function startReview(list){reviewQueue=list||saved();reviewIndex=0;$('revisionPanel').hidden=!reviewQueue.length;$('reviewDefinition').hidden=true;$('revealMeaning').hidden=false;$('revisionActions').hidden=true;showReviewCard()}
+ function showReviewCard(){if(!reviewQueue.length){$('reviewTerm').textContent='No words to revise yet';$('reviewProgress').textContent='Save words while reading to build your collection.';return}if(reviewIndex>=reviewQueue.length)reviewIndex=0;const w=reviewQueue[reviewIndex];$('reviewTerm').textContent=w.word;$('reviewDefinition').textContent=w.meaning;$('reviewProgress').textContent='Word '+(reviewIndex+1)+' of '+reviewQueue.length;$('reviewDefinition').hidden=true;$('revealMeaning').hidden=false;$('revisionActions').hidden=true}
+ $('reviewWords').onclick=()=>startReview();
+ $('revealMeaning').onclick=()=>{$('reviewDefinition').hidden=false;$('revealMeaning').hidden=true;$('revisionActions').hidden=false};
+ $('reviewAgain').onclick=()=>{reviewQueue.push(reviewQueue.splice(reviewIndex,1)[0]);showReviewCard()};
+ $('reviewKnown').onclick=()=>{reviewQueue.splice(reviewIndex,1);if(reviewIndex>=reviewQueue.length)reviewIndex=0;showReviewCard()};
+ $('savedWordsList').addEventListener('click',e=>{const b=e.target.closest('[data-review]');if(b){const w=saved().find(x=>x.word===b.dataset.review);if(w)startReview([w])}});
  function showWord(word,anchor){
   const key=word.toLowerCase().replace(/[^a-z]/g,'');
   const item=glossary[key];
@@ -412,7 +455,7 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
  });
  $('popupClose').onclick=()=>popup.hidden=true;
  $('speakWord').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(activeWord))}};
- $('saveWord').onclick=()=>{const w=activeWord.toLowerCase().replace(/[^a-z]/g,'');const g=glossary[w];if(!g)return;const words=saved();if(!words.some(x=>x.word.toLowerCase()===activeWord.toLowerCase())){words.push({word:activeWord,meaning:g[0]});localStorage.setItem('atlasSavedWords',JSON.stringify(words))}renderSaved();$('saveWord').textContent='✓ Saved'};
+ $('saveWord').onclick=()=>{const w=activeWord.toLowerCase().replace(/[^a-z]/g,'');const g=glossary[w];if(!g)return;const words=saved();if(!words.some(x=>x.word.toLowerCase()===activeWord.toLowerCase())){words.push({word:activeWord,meaning:g[0],episode:currentEpisode(),addedAt:Date.now()});localStorage.setItem('atlasSavedWords',JSON.stringify(words))}renderSaved();$('saveWord').textContent='✓ Saved'};
  $('vocabToggle').onclick=()=>{$('savedWordsPanel').hidden=!$('savedWordsPanel').hidden;renderSaved()};
  $('fontDown').onclick=()=>{readingSize=Math.max(.85,readingSize-.1);root.style.setProperty('--reading-size',readingSize+'rem')};
  $('fontUp').onclick=()=>{readingSize=Math.min(1.6,readingSize+.1);root.style.setProperty('--reading-size',readingSize+'rem')};
@@ -420,7 +463,10 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
  $('spacingToggle').onclick=()=>{const on=root.classList.toggle('reading-spaced');$('spacingToggle').setAttribute('aria-pressed',on)};
  $('rulerToggle').onclick=()=>{ruler.hidden=!ruler.hidden;$('rulerToggle').setAttribute('aria-pressed',!ruler.hidden)};
  document.addEventListener('pointermove',e=>{if(!ruler.hidden)ruler.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-18))+'px'});
- $('readAloud').onclick=()=>{if(!('speechSynthesis'in window)){alert('Read aloud is not supported by this browser.');return}speechSynthesis.cancel();const open=root.querySelector('details.chapter[open]');const target=open||root.querySelector('details.chapter');if(!target){return}const text=[...target.querySelectorAll('.chapter-body .story p, .chapter-body .story .quote')].map(x=>x.innerText).join('. ');const utter=new SpeechSynthesisUtterance(text);utter.rate=.9;speechSynthesis.speak(utter)};
+ const voiceSelect=$('voiceChoice'),rateSelect=$('voiceRate');
+ function loadVoices(){if(!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices();voiceSelect.innerHTML='<option value="">Naturalest available voice</option>';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';voiceSelect.appendChild(o)});const preferred=voices.findIndex(v=>/natural|neural|premium|enhanced/i.test(v.name)&&/^en/i.test(v.lang));if(preferred>=0)voiceSelect.value=String(preferred)}
+ if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+ $('readAloud').onclick=()=>{if(!('speechSynthesis'in window)){alert('Read aloud is not supported by this browser.');return}speechSynthesis.cancel();const open=root.querySelector('details.chapter[open]');const target=open||root.querySelector('details.chapter');if(!target)return;const text=[...target.querySelectorAll('.chapter-body .story p, .chapter-body .story .quote')].map(x=>x.innerText).join('. ');const utter=new SpeechSynthesisUtterance(text);utter.rate=Number(rateSelect.value)||.95;utter.pitch=1.02;const voices=speechSynthesis.getVoices();if(voiceSelect.value!==''&&voices[Number(voiceSelect.value)])utter.voice=voices[Number(voiceSelect.value)];else{const best=voices.find(v=>/^en/i.test(v.lang)&&/natural|neural|premium|enhanced/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));if(best)utter.voice=best}speechSynthesis.speak(utter)};
  $('stopReading').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&'speechSynthesis'in window)speechSynthesis.cancel()});
  renderSaved();

@@ -54,7 +54,7 @@ body{background:#f2f0e8;color:#343b36}
 .revision-card h3{font-size:26px;margin:12px 0}
 .revision-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:650px){.voice-label{display:none}.reading-tools select{flex:1;min-width:100px}}
-.character-gallery{margin:18px 0 30px;background:#f7f4e9;border:1px solid #e2dfd3;border-radius:20px;overflow:hidden;padding:10px 14px 13px}.character-gallery img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}.character-gallery figcaption{text-align:center;color:#68756b;font-size:13px;padding:5px 8px 2px}.character-gallery+ .section{margin-top:22px}@media(max-width:650px){.character-gallery{padding:7px}.character-gallery figcaption{font-size:12px}}.character-gallery>svg{display:block;width:100%;height:auto;max-height:360px}.character-gallery{background:#f3f0e6!important;border-color:#ded9ca!important}.character-gallery figcaption{color:#59685e!important}.character-gallery img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}.character-gallery{overflow:hidden;background:#f8f4e8;border:1px solid #e4ddca;border-radius:20px;padding:12px}.character-gallery figcaption{font-family:Georgia,serif;font-size:15px;color:#5e6658;text-align:center;padding:10px 8px 3px}</style>
+.character-gallery{margin:18px 0 30px;background:#f7f4e9;border:1px solid #e2dfd3;border-radius:20px;overflow:hidden;padding:10px 14px 13px}.character-gallery img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}.character-gallery figcaption{text-align:center;color:#68756b;font-size:13px;padding:5px 8px 2px}.character-gallery+ .section{margin-top:22px}@media(max-width:650px){.character-gallery{padding:7px}.character-gallery figcaption{font-size:12px}}.character-gallery>svg{display:block;width:100%;height:auto;max-height:360px}.character-gallery{background:#f3f0e6!important;border-color:#ded9ca!important}.character-gallery figcaption{color:#59685e!important}.character-gallery img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}.character-gallery{overflow:hidden;background:#f8f4e8;border:1px solid #e4ddca;border-radius:20px;padding:12px}.character-gallery figcaption{font-family:Georgia,serif;font-size:15px;color:#5e6658;text-align:center;padding:10px 8px 3px}.urdu-meaning{font-family:Tahoma,"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:17px;line-height:2;text-align:right;color:#536b5d;direction:rtl;unicode-bidi:plaintext;margin:8px 0}.vocab-word{align-items:center}.vocab-word>span{min-width:0}</style>
 <style id="print-story-styles">
 @media print {
   body.print-story-only * { visibility: hidden !important; }
@@ -134,11 +134,11 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 <div id="savedWordsPanel" class="saved-words-panel no-print" hidden>
  <div class="vocab-head"><div><b>My vocabulary collection</b><p class="note">Words are grouped by episode. Revisit them little by little.</p></div><button type="button" id="reviewWords">Start revision</button></div>
  <div id="savedWordsList">Words you save while reading will appear here.</div>
- <div id="revisionPanel" hidden><div class="revision-card"><div class="note" id="reviewProgress"></div><h3 id="reviewTerm">Word</h3><p id="reviewDefinition" hidden></p><button type="button" id="revealMeaning">Reveal meaning</button><div class="revision-actions" id="revisionActions" hidden><button type="button" id="reviewAgain">Practise again</button><button type="button" id="reviewKnown">I know this</button></div></div></div>
+ <div id="revisionPanel" hidden><div class="revision-card"><div class="note" id="reviewProgress"></div><h3 id="reviewTerm">Word</h3><p id="reviewDefinition" hidden></p><p id="reviewUrdu" class="urdu-meaning" lang="ur" dir="rtl" hidden></p><button type="button" id="revealMeaning">Reveal meaning</button><div class="revision-actions" id="revisionActions" hidden><button type="button" id="reviewAgain">Practise again</button><button type="button" id="reviewKnown">I know this</button></div></div></div>
 </div>
 <div id="wordPopup" class="word-popup no-print" role="dialog" aria-live="polite" hidden>
   <button type="button" class="popup-close" id="popupClose" aria-label="Close">×</button>
-  <div class="popup-label">WORD EXPLORER</div><h3 id="popupWord"></h3><p id="popupMeaning"></p><p class="popup-example" id="popupExample"></p>
+  <div class="popup-label">WORD EXPLORER</div><h3 id="popupWord"></h3><p id="popupMeaning"></p><p id="popupUrdu" class="urdu-meaning" lang="ur" dir="rtl"></p><p class="popup-example" id="popupExample"></p>
   <div class="popup-actions"><button type="button" id="speakWord">🔊 Hear word</button><button type="button" id="saveWord">＋ Save word</button></div>
 </div>
 <div id="readingRuler" class="reading-ruler no-print" hidden aria-hidden="true"><span></span></div>
@@ -418,6 +418,42 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
   isolated:['Feeling separated from others or left out.','He felt isolated even in a busy room.'],
   expectation:['A belief about what you think will happen.','Her expectation was that the group would share the credit.']
  };
+ const urduMeanings={
+  anxiety:'بے چینی، اضطراب — کسی ممکنہ بات کے بارے میں فکر یا گھبراہٹ۔',
+  jealousy:'حسد — جب کسی دوسرے کے پاس موجود چیز دیکھ کر دل میں محرومی یا بے چینی پیدا ہو۔',
+  irritation:'جھنجھلاہٹ — کسی بات سے ہلکی سی کوفت محسوس ہونا۔',
+  annoyance:'ناگواری، چڑچڑاپن — کسی پریشان کن بات پر ناراضی محسوس کرنا۔',
+  frustration:'مایوسی اور جھنجھلاہٹ — جب کوئی رکاوٹ مقصد حاصل کرنے نہ دے۔',
+  resentment:'دل میں رنجش — کسی ناانصافی پر دیر تک ناراضی رکھنا۔',
+  indignation:'ناانصافی پر شدید غصہ — غلط یا غیر منصفانہ بات پر غصہ محسوس کرنا۔',
+  compassion:'ہمدردی — کسی کی تکلیف محسوس کرکے اس کی مدد چاہنا۔',
+  empathy:'احساسِ ہمدردی — خود کو دوسرے کی جگہ رکھ کر اس کے احساسات سمجھنے کی کوشش۔',
+  embarrassment:'شرمندگی — کسی awkward یا غیر آرام دہ صورتِ حال میں جھینپ محسوس کرنا۔',
+  inclusion:'شمولیت — سب کو ساتھ شامل اور خوش آمدید محسوس کرانا۔',
+  disappointment:'مایوسی — امید کے مطابق نتیجہ نہ ملنے پر اداسی۔',
+  loneliness:'تنہائی — دوسروں کے درمیان بھی الگ تھلگ محسوس کرنا۔',
+  melancholy:'اداس دلی — خاموش اور گہری اداسی کی کیفیت۔',
+  grief:'غم — کسی اہم نقصان کے بعد گہرا دکھ۔',
+  impulsive:'بغیر سوچے سمجھے — نتائج پر غور کیے بغیر فوراً عمل کرنا۔',
+  hover:'منڈلانا، قریب ٹھہرنا — کسی چیز کے بالکل قریب رہنا مگر فیصلہ نہ کرنا۔',
+  genuine:'حقیقی، مخلص — سچا اور دل سے کیا گیا۔',
+  consequences:'نتائج، اثرات — کسی عمل یا فیصلے کے بعد سامنے آنے والی باتیں۔',
+  suspicion:'شک، شبہ — یقین کے بغیر یہ خیال کہ شاید کچھ غلط ہے۔',
+  evidence:'ثبوت، شواہد — ایسی معلومات جو کسی بات کو درست یا غلط ثابت کرنے میں مدد دیں۔',
+  accusation:'الزام — کسی پر غلط کام کرنے کا دعویٰ کرنا۔',
+  reluctant:'ہچکچاہٹ کا شکار — کوئی کام کرنے پر آمادہ نہ ہونا۔',
+  amends:'تلافی، ازالہ — اپنی غلطی سے ہونے والے نقصان کو درست کرنے کی کوشش۔',
+  conclusion:'نتیجہ — معلومات پر غور کرنے کے بعد قائم کیا گیا فیصلہ۔',
+  courage:'ہمت، حوصلہ — مشکل ہونے کے باوجود درست کام کرنے کی طاقت۔',
+  shame:'شرمندگی، احساسِ کمتری — یہ محسوس کرنا کہ شاید ہم خود ہی برے یا ناکافی ہیں۔',
+  guilt:'احساسِ جرم — یہ محسوس کرنا کہ ہم سے کوئی غلط کام ہوا ہے۔',
+  selfrespect:'خودداری، عزتِ نفس — اپنی قدر اور دوسروں کی قدر کو تسلیم کرنا۔',
+  wisdom:'دانائی، حکمت — سوچ سمجھ کر بہتر فیصلہ کرنے کی صلاحیت۔',
+  sustainable:'پائیدار — ایسا جو طویل عرصے تک وسائل ضائع کیے بغیر جاری رہ سکے۔',
+  renewable:'قابلِ تجدید — جو قدرتی طور پر دوبارہ پیدا ہو سکے۔',
+  isolated:'الگ تھلگ — دوسروں سے کٹا ہوا یا تنہا محسوس کرنا۔',
+  expectation:'توقع — کسی نتیجے یا واقعے کے بارے میں امید یا خیال۔'
+ };
  const $=id=>document.getElementById(id);
  const popup=$('wordPopup'), ruler=$('readingRuler');
  function saved(){try{return JSON.parse(localStorage.getItem('atlasSavedWords')||'[]')}catch(e){return []}}
@@ -426,13 +462,13 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
   const words=saved();$('savedWordCount').textContent=words.length;
   if(!words.length){$('savedWordsList').textContent='No saved words yet. Click a word and choose “Save word”.';return}
   const groups={};words.forEach(w=>{const g=w.episode||'General vocabulary';(groups[g]??=[]).push(w)});
-  $('savedWordsList').innerHTML=Object.entries(groups).map(([g,items])=>'<div class="vocab-group"><h4>'+g+' · '+items.length+' words</h4>'+items.map(w=>'<div class="vocab-word"><span><b>'+w.word+'</b> — '+w.meaning+'</span><button type="button" data-review="'+w.word.replace(/"/g,'&quot;')+'">Practise</button></div>').join('')+'</div>').join('');
+  $('savedWordsList').innerHTML=Object.entries(groups).map(([g,items])=>'<div class="vocab-group"><h4>'+g+' · '+items.length+' words</h4>'+items.map(w=>'<div class="vocab-word"><span><b>'+w.word+'</b> — '+w.meaning+'<br><span class="urdu-meaning" lang="ur" dir="rtl">'+(w.urdu||urduMeanings[w.word.toLowerCase().replace(/[^a-z]/g,'')]||'اردو معنی جلد شامل کیے جائیں گے۔')+'</span></span><button type="button" data-review="'+w.word.replace(/"/g,'&quot;')+'">Practise</button></div>').join('')+'</div>').join('');
  }
  let reviewQueue=[],reviewIndex=0;
- function startReview(list){reviewQueue=list||saved();reviewIndex=0;$('revisionPanel').hidden=!reviewQueue.length;$('reviewDefinition').hidden=true;$('revealMeaning').hidden=false;$('revisionActions').hidden=true;showReviewCard()}
- function showReviewCard(){if(!reviewQueue.length){$('reviewTerm').textContent='No words to revise yet';$('reviewProgress').textContent='Save words while reading to build your collection.';return}if(reviewIndex>=reviewQueue.length)reviewIndex=0;const w=reviewQueue[reviewIndex];$('reviewTerm').textContent=w.word;$('reviewDefinition').textContent=w.meaning;$('reviewProgress').textContent='Word '+(reviewIndex+1)+' of '+reviewQueue.length;$('reviewDefinition').hidden=true;$('revealMeaning').hidden=false;$('revisionActions').hidden=true}
+ function startReview(list){reviewQueue=list||saved();reviewIndex=0;$('revisionPanel').hidden=!reviewQueue.length;$('reviewDefinition').hidden=true;$('reviewUrdu').hidden=true;$('revealMeaning').hidden=false;$('revisionActions').hidden=true;showReviewCard()}
+ function showReviewCard(){if(!reviewQueue.length){$('reviewTerm').textContent='No words to revise yet';$('reviewProgress').textContent='Save words while reading to build your collection.';return}if(reviewIndex>=reviewQueue.length)reviewIndex=0;const w=reviewQueue[reviewIndex];$('reviewTerm').textContent=w.word;$('reviewDefinition').textContent=w.meaning;$('reviewUrdu').textContent=w.urdu||urduMeanings[w.word.toLowerCase().replace(/[^a-z]/g,'')]||'اردو معنی جلد شامل کیے جائیں گے۔';$('reviewProgress').textContent='Word '+(reviewIndex+1)+' of '+reviewQueue.length;$('reviewDefinition').hidden=true;$('revealMeaning').hidden=false;$('revisionActions').hidden=true}
  $('reviewWords').onclick=()=>startReview();
- $('revealMeaning').onclick=()=>{$('reviewDefinition').hidden=false;$('revealMeaning').hidden=true;$('revisionActions').hidden=false};
+ $('revealMeaning').onclick=()=>{$('reviewDefinition').hidden=false;$('reviewUrdu').hidden=false;$('revealMeaning').hidden=true;$('revisionActions').hidden=false};
  $('reviewAgain').onclick=()=>{reviewQueue.push(reviewQueue.splice(reviewIndex,1)[0]);showReviewCard()};
  $('reviewKnown').onclick=()=>{reviewQueue.splice(reviewIndex,1);if(reviewIndex>=reviewQueue.length)reviewIndex=0;showReviewCard()};
  $('savedWordsList').addEventListener('click',e=>{const b=e.target.closest('[data-review]');if(b){const w=saved().find(x=>x.word===b.dataset.review);if(w)startReview([w])}});
@@ -442,7 +478,7 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
   if(!item)return;
   activeWord=word;
   $('popupWord').textContent=word;
-  $('popupMeaning').textContent=item[0];
+  $('popupMeaning').textContent=item[0];$('popupUrdu').textContent=urduMeanings[key]||'اس لفظ کا اردو مطلب جلد شامل کیا جائے گا۔';
   $('popupExample').textContent='Example: '+item[1];
   popup.hidden=false;
  }
@@ -456,7 +492,7 @@ document.getElementById('saveNotes').addEventListener('click',()=>{if(!completed
  });
  $('popupClose').onclick=()=>popup.hidden=true;
  $('speakWord').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(activeWord))}};
- $('saveWord').onclick=()=>{const w=activeWord.toLowerCase().replace(/[^a-z]/g,'');const g=glossary[w];if(!g)return;const words=saved();if(!words.some(x=>x.word.toLowerCase()===activeWord.toLowerCase())){words.push({word:activeWord,meaning:g[0],episode:currentEpisode(),addedAt:Date.now()});localStorage.setItem('atlasSavedWords',JSON.stringify(words))}renderSaved();$('saveWord').textContent='✓ Saved'};
+ $('saveWord').onclick=()=>{const w=activeWord.toLowerCase().replace(/[^a-z]/g,'');const g=glossary[w];if(!g)return;const words=saved();if(!words.some(x=>x.word.toLowerCase()===activeWord.toLowerCase())){words.push({word:activeWord,meaning:g[0],urdu:urduMeanings[w]||'اردو معنی جلد شامل کیے جائیں گے۔',episode:currentEpisode(),addedAt:Date.now()});localStorage.setItem('atlasSavedWords',JSON.stringify(words))}renderSaved();$('saveWord').textContent='✓ Saved'};
  $('vocabToggle').onclick=()=>{$('savedWordsPanel').hidden=!$('savedWordsPanel').hidden;renderSaved()};
  $('fontDown').onclick=()=>{readingSize=Math.max(.85,readingSize-.1);root.style.setProperty('--reading-size',readingSize+'rem')};
  $('fontUp').onclick=()=>{readingSize=Math.min(1.6,readingSize+.1);root.style.setProperty('--reading-size',readingSize+'rem')};

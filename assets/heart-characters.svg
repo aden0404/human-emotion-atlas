@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
+<title id="title">Ali and the little people inside the heart</title><desc id="desc">Seven gentle illustrated storybook characters: Ali, Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom, on a warm ivory background.</desc>
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f7f4e9"/><stop offset="1" stop-color="#eeeadd"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1400" height="520" rx="28" fill="url(#paper)"/>
+<g opacity=".16" fill="#b8b39f"><circle cx="110" cy="85" r="42"/><circle cx="1290" cy="110" r="60"/><circle cx="700" cy="450" r="110"/></g>
+<!-- Ali -->
+<g transform="translate(85 82)">
+ <ellipse cx="95" cy="390" rx="75" ry="14" fill="#9a9b8d" opacity=".25"/>
+ <path d="M42 205 Q95 170 150 205 L170 350 Q95 380 20 350Z" fill="#667e8c"/>
+ <path d="M50 218 L95 285 L140 218 L145 355 L45 355Z" fill="#e6e8df"/>
+ <path d="M38 207 Q10 245 15 330 L45 344 L63 252 M150 207 Q180 245 174 330 L145 344 L128 252" fill="#526b7a"/>
+ <path d="M48 345 L42 410 L83 410 L95 355 L110 410 L151 410 L143 345" fill="#b39b79"/>
+ <path d="M35 410 Q20 425 40 435 L91 435 L88 411 M110 411 L107 435 L160 435 Q179 425 160 410" fill="#555c5a"/>
+ <ellipse cx="95" cy="125" rx="62" ry="72" fill="#d99d72"/>
+ <path d="M35 120 Q25 45 88 43 Q150 35 158 102 Q134 75 113 83 Q78 53 43 100Z" fill="#3e3835"/>
+ <path d="M43 107 Q70 84 88 91 Q115 75 148 103" fill="none" stroke="#3e3835" stroke-width="16" stroke-linecap="round"/>
+ <ellipse cx="72" cy="130" rx="6" ry="8" fill="#353332"/><ellipse cx="119" cy="130" rx="6" ry="8" fill="#353332"/>
+ <path d="M82 158 Q96 169 111 157" fill="none" stroke="#8d5144" stroke-width="4" stroke-linecap="round"/>
+ <path d="M30 230 Q8 235 2 278 M160 230 Q184 235 188 278" fill="none" stroke="#d99d72" stroke-width="17" stroke-linecap="round"/>
+ <text x="95" y="480" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="700" fill="#46564e">ALI</text>
+</g>
+<!-- Joy -->
+<g transform="translate(285 90)">
+ <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
+ <path d="M42 200 Q90 170 138 200 L160 360 Q90 390 20 360Z" fill="#d9b86e"/>
+ <path d="M90 208 L90 360" stroke="#f8e6b0" stroke-width="7"/>
+ <path d="M45 210 Q5 250 18 322 M135 210 Q175 250 162 322" fill="none" stroke="#d99d72" stroke-width="17" stroke-linecap="round"/>
+ <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
+ <path d="M32 115 Q20 60 65 50 Q100 12 145 65 Q167 90 147 125 Q128 82 95 83 Q65 100 32 115Z" fill="#654536"/>
+ <g fill="#d9b86e"><circle cx="35" cy="70" r="10"/><circle cx="57" cy="43" r="9"/><circle cx="87" cy="35" r="10"/><circle cx="119" cy="44" r="9"/><circle cx="146" cy="69" r="10"/></g>
+ <path d="M62 120 Q69 111 77 120 M105 120 Q113 111 121 120" fill="none" stroke="#40352f" stroke-width="4" stroke-linecap="round"/>
+ <path d="M70 151 Q91 174 116 149" fill="none" stroke="#985447" stroke-width="5" stroke-linecap="round"/>
+ <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="23" font-weight="700" fill="#79602d">JOY</text>
+</g>
+<!-- Anxiety -->
+<g transform="translate(475 92)">
+ <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
+ <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#78969a"/>
+ <path d="M50 225 L90 270 L130 225" fill="none" stroke="#d8e3df" stroke-width="8"/>
+ <path d="M43 220 Q4 250 17 320 M137 220 Q176 250 163 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
+ <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
+ <path d="M32 115 Q25 50 88 47 Q145 43 150 110 Q120 87 93 91 Q64 79 32 115Z" fill="#52676b"/>
+ <path d="M54 115 Q69 105 81 116 M101 116 Q113 105 127 115" fill="none" stroke="#465052" stroke-width="4"/>
+ <circle cx="70" cy="133" r="7" fill="#30383a"/><circle cx="112" cy="133" r="7" fill="#30383a"/>
+ <path d="M82 158 Q92 151 103 158" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="90" cy="133" r="47" fill="none" stroke="#56686a" stroke-width="5"/>
+ <path d="M90 133 L90 133 M43 133 H137" stroke="#56686a" stroke-width="4"/>
+ <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#49666a">ANXIETY</text>
+</g>
+<!-- Anger -->
+<g transform="translate(665 90)">
+ <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
+ <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#b9785e"/>
+ <path d="M45 215 Q15 260 20 320 M135 215 Q165 260 160 320" fill="none" stroke="#c98d6b" stroke-width="18" stroke-linecap="round"/>
+ <ellipse cx="90" cy="120" rx="59" ry="67" fill="#c98d6b"/>
+ <path d="M32 100 Q15 65 49 44 L60 70 L84 35 L93 69 L122 37 L125 73 L153 62 Q163 90 148 111" fill="#7e493e"/>
+ <path d="M54 116 L80 126 M126 116 L100 126" stroke="#493b36" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="70" cy="137" r="6" fill="#302d2a"/><circle cx="111" cy="137" r="6" fill="#302d2a"/>
+ <path d="M72 166 Q90 151 109 166" fill="none" stroke="#78483e" stroke-width="5" stroke-linecap="round"/>
+ <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#8a4e40">ANGER</text>
+</g>
+<!-- Sadness -->
+<g transform="translate(855 92)">
+ <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
+ <path d="M35 205 Q90 175 145 205 L165 360 L15 360Z" fill="#8797a5"/>
+ <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
+ <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
+ <path d="M31 115 Q18 45 88 43 Q154 48 149 120 Q132 78 111 84 Q70 67 31 115Z" fill="#526274"/>
+ <path d="M55 119 Q68 111 80 119 M100 119 Q113 111 126 119" fill="none" stroke="#465052" stroke-width="4"/>
+ <circle cx="69" cy="138" r="6" fill="#30383a"/><circle cx="112" cy="138" r="6" fill="#30383a"/>
+ <path d="M78 166 Q91 155 104 166" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
+ <path d="M127 145 Q139 160 127 171 Q115 160 127 145" fill="#91b9c7"/>
+ <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#526779">SADNESS</text>
+</g>
+<!-- Jealousy -->
+<g transform="translate(1045 92)">
+ <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
+ <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#91a07a"/>
+ <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
+ <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
+ <path d="M32 115 Q22 55 88 44 Q151 49 150 115 Q125 81 99 84 Q62 76 32 115Z" fill="#5d6244"/>
+ <path d="M54 122 L79 117 M101 117 L126 122" stroke="#48503e" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="70" cy="137" r="6" fill="#30382e"/><circle cx="111" cy="137" r="6" fill="#30382e"/>
+ <path d="M77 165 Q90 157 103 165" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
+ <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#66764c">JEALOUSY</text>
+</g>
+<!-- Wisdom -->
+<g transform="translate(1230 88)">
+ <ellipse cx="80" cy="382" rx="67" ry="12" fill="#9a9b8d" opacity=".22"/>
+ <path d="M32 202 Q80 172 128 202 L150 360 L10 360Z" fill="#9b8ca7"/>
+ <path d="M43 220 Q8 250 15 320 M117 220 Q152 250 145 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
+ <ellipse cx="80" cy="120" rx="58" ry="67" fill="#d99d72"/>
+ <path d="M23 114 Q14 47 80 43 Q145 46 137 115 Q117 83 97 83 Q56 75 23 114Z" fill="#81758f"/>
+ <circle cx="59" cy="133" r="20" fill="none" stroke="#675b70" stroke-width="4"/><circle cx="101" cy="133" r="20" fill="none" stroke="#675b70" stroke-width="4"/><path d="M79 133 H81" stroke="#675b70" stroke-width="4"/>
+ <circle cx="59" cy="133" r="5" fill="#39333b"/><circle cx="101" cy="133" r="5" fill="#39333b"/>
+ <path d="M65 164 Q80 174 95 164" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
+ <text x="80" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#74627f">WISDOM</text>
+</g>
+</svg>

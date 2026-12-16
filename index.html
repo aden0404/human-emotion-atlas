@@ -114,212 +114,86 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 <button class="active" data-page="home">⌂ &nbsp; Home</button><button data-page="characters">◉ &nbsp; Characters</button><button data-page="studio">🎭 &nbsp; Expression studio</button><button data-page="stories">▤ &nbsp; Stories</button><button data-page="library">✧ &nbsp; Emotion library</button><button data-page="quiz">✓ &nbsp; Quizzes</button><button data-page="journal">✎ &nbsp; My notes</button></nav><small>A personal learning space<br>Saved progress stays in this browser.</small></aside>
 <main class="main story-print-area"><div class="top"><div><div class="eyebrow">Explore the world of feelings</div><div class="h1" id="pageTitle">Welcome to your Emotion Atlas</div><div class="sub" id="pageSub">Understand the shades of human emotion through stories, memorable characters, facial expressions and simple activities.</div></div><span class="pill">Your learning space</span></div>
 <section id="home" class="page"><div class="hero"><div class="eyebrow" style="color:#d7d0ff">Start here</div><h2>Meet the little people inside us.</h2><p>Imagine a colourful kingdom inside a symbolic heart. Joy, Sadness, Anger, Worry and Wisdom are friendly characters who help us understand feelings and choose helpful actions.</p><button class="btn light" onclick="showPage('stories')">Continue the story →</button></div>
-<figure class="character-gallery"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
-<title id="title">Ali and the little people inside the heart</title><desc id="desc">Seven gentle illustrated storybook characters: Ali, Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom, on a warm ivory background.</desc>
+<figure class="character-gallery"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" role="img" aria-labelledby="ct cd">
+<title id="ct">Ali and the emotion clouds</title><desc id="cd">Ali sits thoughtfully among six expressive cloud-shaped emotions: Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom.</desc>
 <defs>
- <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f7f4e9"/><stop offset="1" stop-color="#eeeadd"/></linearGradient>
- <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8f5e9"/><stop offset="1" stop-color="#e9eadc"/></linearGradient>
+ <linearGradient id="aliShirt" x2="0" y2="1"><stop stop-color="#758b99"/><stop offset="1" stop-color="#526b7a"/></linearGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="10"/></filter>
+ <g id="cloud"><path d="M-104 28 C-128 25 -139 6 -132 -14 C-126 -34 -106 -43 -86 -37 C-82 -70 -52 -87 -24 -70 C-6 -99 37 -94 51 -63 C81 -76 112 -54 109 -25 C139 -14 142 22 117 36 C97 50 75 43 57 45 L-83 45 C-93 43 -101 37 -104 28Z"/></g>
 </defs>
-<rect width="1400" height="520" rx="28" fill="url(#paper)"/>
-<g opacity=".16" fill="#b8b39f"><circle cx="110" cy="85" r="42"/><circle cx="1290" cy="110" r="60"/><circle cx="700" cy="450" r="110"/></g>
-<!-- Ali -->
-<g transform="translate(85 82)">
- <ellipse cx="95" cy="390" rx="75" ry="14" fill="#9a9b8d" opacity=".25"/>
- <path d="M42 205 Q95 170 150 205 L170 350 Q95 380 20 350Z" fill="#667e8c"/>
- <path d="M50 218 L95 285 L140 218 L145 355 L45 355Z" fill="#e6e8df"/>
- <path d="M38 207 Q10 245 15 330 L45 344 L63 252 M150 207 Q180 245 174 330 L145 344 L128 252" fill="#526b7a"/>
- <path d="M48 345 L42 410 L83 410 L95 355 L110 410 L151 410 L143 345" fill="#b39b79"/>
- <path d="M35 410 Q20 425 40 435 L91 435 L88 411 M110 411 L107 435 L160 435 Q179 425 160 410" fill="#555c5a"/>
- <ellipse cx="95" cy="125" rx="62" ry="72" fill="#d99d72"/>
- <path d="M35 120 Q25 45 88 43 Q150 35 158 102 Q134 75 113 83 Q78 53 43 100Z" fill="#3e3835"/>
- <path d="M43 107 Q70 84 88 91 Q115 75 148 103" fill="none" stroke="#3e3835" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="72" cy="130" rx="6" ry="8" fill="#353332"/><ellipse cx="119" cy="130" rx="6" ry="8" fill="#353332"/>
- <path d="M82 158 Q96 169 111 157" fill="none" stroke="#8d5144" stroke-width="4" stroke-linecap="round"/>
- <path d="M30 230 Q8 235 2 278 M160 230 Q184 235 188 278" fill="none" stroke="#d99d72" stroke-width="17" stroke-linecap="round"/>
- <text x="95" y="480" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="700" fill="#46564e">ALI</text>
+<rect width="1400" height="620" rx="28" fill="url(#bg)"/>
+<g opacity=".28" fill="#b8c0a8"><path d="M0 520 Q170 460 320 520 T650 520 T980 520 T1400 510 V620 H0Z"/><circle cx="90" cy="100" r="44"/><circle cx="1300" cy="95" r="62"/></g>
+<!-- Joy cloud -->
+<g transform="translate(210 155)"><ellipse cy="48" rx="125" ry="22" fill="#8d8060" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#f3d77e" stroke="#d8b65e" stroke-width="4"/><path d="M-46 -8 Q-34 -22 -20 -8 M24 -8 Q38 -22 52 -8" fill="none" stroke="#71563d" stroke-width="7" stroke-linecap="round"/><path d="M-34 17 Q0 54 37 17" fill="none" stroke="#9d5e42" stroke-width="8" stroke-linecap="round"/><circle cx="-61" cy="11" r="10" fill="#e8a17b" opacity=".65"/><circle cx="68" cy="11" r="10" fill="#e8a17b" opacity=".65"/><text y="85" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="700" fill="#715b35">JOY</text></g>
+<!-- Anxiety cloud -->
+<g transform="translate(510 145)"><ellipse cy="48" rx="125" ry="22" fill="#687d82" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#b7d0d7" stroke="#829fa9" stroke-width="4"/><path d="M-49 -13 Q-34 -22 -20 -13 M22 -13 Q38 -22 52 -13" fill="none" stroke="#52666c" stroke-width="6" stroke-linecap="round"/><circle cx="-32" cy="8" r="8" fill="#35464b"/><circle cx="34" cy="8" r="8" fill="#35464b"/><path d="M-16 35 Q0 22 16 35" fill="none" stroke="#8d625e" stroke-width="6" stroke-linecap="round"/><path d="M-80 -66 Q-97 -89 -80 -104 M82 -63 Q100 -87 86 -103" fill="none" stroke="#829fa9" stroke-width="5" stroke-linecap="round"/><text y="85" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#526d77">ANXIETY</text></g>
+<!-- Anger cloud -->
+<g transform="translate(1190 155)"><ellipse cy="48" rx="125" ry="22" fill="#90634f" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#d98c70" stroke="#b86b56" stroke-width="4"/><path d="M-52 -15 L-19 -5 M52 -15 L19 -5" stroke="#62413a" stroke-width="9" stroke-linecap="round"/><circle cx="-31" cy="10" r="8" fill="#473633"/><circle cx="31" cy="10" r="8" fill="#473633"/><path d="M-26 39 Q0 14 26 39" fill="none" stroke="#75463e" stroke-width="7" stroke-linecap="round"/><path d="M-110 -65 l-20 -22 M0 -99 v-28 M110 -65 l20 -22" stroke="#c7795d" stroke-width="7" stroke-linecap="round"/><text y="85" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#8b4f42">ANGER</text></g>
+<!-- Sadness cloud -->
+<g transform="translate(205 420)"><ellipse cy="48" rx="125" ry="22" fill="#637a90" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#9fb4c5" stroke="#7f98aa" stroke-width="4"/><path d="M-48 -10 Q-34 -1 -20 -10 M20 -10 Q35 -1 49 -10" fill="none" stroke="#536b7e" stroke-width="7" stroke-linecap="round"/><circle cx="-31" cy="10" r="7" fill="#344956"/><circle cx="31" cy="10" r="7" fill="#344956"/><path d="M-22 38 Q0 19 22 38" fill="none" stroke="#76565b" stroke-width="7" stroke-linecap="round"/><path d="M-75 51 Q-86 67 -75 80 Q-64 67 -75 51 M72 48 Q61 64 72 77 Q83 64 72 48" fill="#78a9c0"/><text y="104" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#526b7d">SADNESS</text></g>
+<!-- Jealousy cloud: smoky plum, not green -->
+<g transform="translate(1190 420)"><ellipse cy="48" rx="125" ry="22" fill="#655264" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#b19aaa" stroke="#806d82" stroke-width="4"/><path d="M-52 -13 L-20 -5 M52 -13 L20 -5" stroke="#554452" stroke-width="8" stroke-linecap="round"/><circle cx="-31" cy="10" r="8" fill="#403541"/><circle cx="31" cy="10" r="8" fill="#403541"/><path d="M-20 38 Q0 23 20 38" fill="none" stroke="#684b5d" stroke-width="7" stroke-linecap="round"/><path d="M-88 -61 Q-65 -75 -45 -61 M88 -61 Q65 -75 45 -61" fill="none" stroke="#806d82" stroke-width="5" stroke-linecap="round"/><text y="104" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#69556c">JEALOUSY</text></g>
+<!-- Wisdom cloud -->
+<g transform="translate(510 430)"><ellipse cy="48" rx="125" ry="22" fill="#7b6c8b" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#d0c5dc" stroke="#a398b5" stroke-width="4"/><circle cx="-31" cy="5" r="22" fill="none" stroke="#756987" stroke-width="5"/><circle cx="31" cy="5" r="22" fill="none" stroke="#756987" stroke-width="5"/><path d="M-9 5 H9" stroke="#756987" stroke-width="5"/><circle cx="-31" cy="5" r="6" fill="#403a4c"/><circle cx="31" cy="5" r="6" fill="#403a4c"/><path d="M-20 35 Q0 53 20 35" fill="none" stroke="#806274" stroke-width="6" stroke-linecap="round"/><text y="104" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#706181">WISDOM</text></g>
+<!-- Ali seated at centre -->
+<g transform="translate(700 300)">
+ <ellipse cx="0" cy="230" rx="130" ry="20" fill="#777a69" opacity=".16"/>
+ <path d="M-88 100 Q-5 55 83 100 L115 230 L-112 230Z" fill="url(#aliShirt)"/>
+ <path d="M-45 96 L0 165 L45 96" fill="#e7e8df"/>
+ <path d="M-70 210 L-82 252 L-18 252 L-5 220 M18 220 L32 252 L93 252 L76 210" fill="#b39b79"/>
+ <ellipse cx="0" cy="45" rx="74" ry="86" fill="#d99d72"/>
+ <path d="M-73 40 Q-86 -48 -12 -57 Q62 -76 77 10 Q46 -23 18 -13 Q-25 -37 -68 18Z" fill="#3e3835"/>
+ <path d="M-55 23 Q-20 -7 2 6 Q29 -13 58 19" fill="none" stroke="#3e3835" stroke-width="17" stroke-linecap="round"/>
+ <ellipse cx="-26" cy="49" rx="7" ry="9" fill="#353332"/><ellipse cx="27" cy="49" rx="7" ry="9" fill="#353332"/>
+ <path d="M-17 82 Q0 95 18 81" fill="none" stroke="#8d5144" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-98 115 Q-135 150 -114 184 M94 115 Q133 148 114 184" fill="none" stroke="#d99d72" stroke-width="21" stroke-linecap="round"/>
+ <rect x="-75" y="254" width="150" height="42" rx="21" fill="#f7f0dc" stroke="#d2c4a4" stroke-width="2"/><text x="0" y="282" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="800" fill="#49564e">ALI</text>
 </g>
-<!-- Joy -->
-<g transform="translate(285 90)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M42 200 Q90 170 138 200 L160 360 Q90 390 20 360Z" fill="#d9b86e"/>
- <path d="M90 208 L90 360" stroke="#f8e6b0" stroke-width="7"/>
- <path d="M45 210 Q5 250 18 322 M135 210 Q175 250 162 322" fill="none" stroke="#d99d72" stroke-width="17" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q20 60 65 50 Q100 12 145 65 Q167 90 147 125 Q128 82 95 83 Q65 100 32 115Z" fill="#654536"/>
- <g fill="#d9b86e"><circle cx="35" cy="70" r="10"/><circle cx="57" cy="43" r="9"/><circle cx="87" cy="35" r="10"/><circle cx="119" cy="44" r="9"/><circle cx="146" cy="69" r="10"/></g>
- <path d="M62 120 Q69 111 77 120 M105 120 Q113 111 121 120" fill="none" stroke="#40352f" stroke-width="4" stroke-linecap="round"/>
- <path d="M70 151 Q91 174 116 149" fill="none" stroke="#985447" stroke-width="5" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="23" font-weight="700" fill="#79602d">JOY</text>
-</g>
-<!-- Anxiety -->
-<g transform="translate(475 92)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#78969a"/>
- <path d="M50 225 L90 270 L130 225" fill="none" stroke="#d8e3df" stroke-width="8"/>
- <path d="M43 220 Q4 250 17 320 M137 220 Q176 250 163 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q25 50 88 47 Q145 43 150 110 Q120 87 93 91 Q64 79 32 115Z" fill="#52676b"/>
- <path d="M54 115 Q69 105 81 116 M101 116 Q113 105 127 115" fill="none" stroke="#465052" stroke-width="4"/>
- <circle cx="70" cy="133" r="7" fill="#30383a"/><circle cx="112" cy="133" r="7" fill="#30383a"/>
- <path d="M82 158 Q92 151 103 158" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <circle cx="90" cy="133" r="47" fill="none" stroke="#56686a" stroke-width="5"/>
- <path d="M90 133 L90 133 M43 133 H137" stroke="#56686a" stroke-width="4"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#49666a">ANXIETY</text>
-</g>
-<!-- Anger -->
-<g transform="translate(665 90)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#b9785e"/>
- <path d="M45 215 Q15 260 20 320 M135 215 Q165 260 160 320" fill="none" stroke="#c98d6b" stroke-width="18" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#c98d6b"/>
- <path d="M32 100 Q15 65 49 44 L60 70 L84 35 L93 69 L122 37 L125 73 L153 62 Q163 90 148 111" fill="#7e493e"/>
- <path d="M54 116 L80 126 M126 116 L100 126" stroke="#493b36" stroke-width="7" stroke-linecap="round"/>
- <circle cx="70" cy="137" r="6" fill="#302d2a"/><circle cx="111" cy="137" r="6" fill="#302d2a"/>
- <path d="M72 166 Q90 151 109 166" fill="none" stroke="#78483e" stroke-width="5" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#8a4e40">ANGER</text>
-</g>
-<!-- Sadness -->
-<g transform="translate(855 92)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M35 205 Q90 175 145 205 L165 360 L15 360Z" fill="#8797a5"/>
- <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M31 115 Q18 45 88 43 Q154 48 149 120 Q132 78 111 84 Q70 67 31 115Z" fill="#526274"/>
- <path d="M55 119 Q68 111 80 119 M100 119 Q113 111 126 119" fill="none" stroke="#465052" stroke-width="4"/>
- <circle cx="69" cy="138" r="6" fill="#30383a"/><circle cx="112" cy="138" r="6" fill="#30383a"/>
- <path d="M78 166 Q91 155 104 166" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <path d="M127 145 Q139 160 127 171 Q115 160 127 145" fill="#91b9c7"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#526779">SADNESS</text>
-</g>
-<!-- Jealousy -->
-<g transform="translate(1045 92)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#8b7180"/>
- <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q22 55 88 44 Q151 49 150 115 Q125 81 99 84 Q62 76 32 115Z" fill="#51434d"/>
- <path d="M54 122 L79 117 M101 117 L126 122" stroke="#51434d" stroke-width="5" stroke-linecap="round"/>
- <circle cx="70" cy="137" r="6" fill="#302a30"/><circle cx="111" cy="137" r="6" fill="#30382e"/>
- <path d="M77 165 Q90 157 103 165" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#67505f">JEALOUSY</text>
-</g>
-<!-- Wisdom -->
-<g transform="translate(1230 88)">
- <ellipse cx="80" cy="382" rx="67" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M32 202 Q80 172 128 202 L150 360 L10 360Z" fill="#9b8ca7"/>
- <path d="M43 220 Q8 250 15 320 M117 220 Q152 250 145 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="80" cy="120" rx="58" ry="67" fill="#d99d72"/>
- <path d="M23 114 Q14 47 80 43 Q145 46 137 115 Q117 83 97 83 Q56 75 23 114Z" fill="#81758f"/>
- <circle cx="59" cy="133" r="20" fill="none" stroke="#675b70" stroke-width="4"/><circle cx="101" cy="133" r="20" fill="none" stroke="#675b70" stroke-width="4"/><path d="M79 133 H81" stroke="#675b70" stroke-width="4"/>
- <circle cx="59" cy="133" r="5" fill="#39333b"/><circle cx="101" cy="133" r="5" fill="#39333b"/>
- <path d="M65 164 Q80 174 95 164" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <text x="80" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#74627f">WISDOM</text>
-</g>
+<text x="700" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="35" fill="#536557">The little people inside the heart</text>
+<text x="700" y="584" text-anchor="middle" font-family="system-ui" font-size="18" fill="#667267">Every emotion brings a message. Understanding it helps Ali choose what to do.</text>
 </svg><figcaption>Meet Ali and the little people inside the heart — each emotion has a message, and every feeling deserves to be understood.</figcaption></figure>
 <div class="section"><h2>Your atlas at a glance</h2><div class="grid"><div class="card"><div class="emoji">🎭</div><h3>Emotion characters</h3><p>Give each emotion a personality, voice and expression.</p></div><div class="card"><div class="emoji">📖</div><h3>Story episodes</h3><p>Follow Ali through everyday emotional moments.</p></div><div class="card"><div class="emoji">🧠</div><h3>Emotion library</h3><p>Explore shades, meanings and differences between related words.</p></div></div></div>
 <div class="section"><h2>Continue learning</h2><div class="grid"><div class="card"><div class="eyebrow">Episode 1</div><h3>The Control Room</h3><p>Meet Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom.</p><p style="margin-top:13px"><button class="btn" onclick="showEpisode('episode-1')">Read episode</button></p></div><div class="card"><div class="eyebrow">Episode 2</div><h3>The Anger Explosion</h3><p>Explore irritation, annoyance, frustration, resentment, indignation and rage.</p><p style="margin-top:13px"><button class="btn" onclick="showEpisode('episode-2')">Read episode</button></p></div><div class="card"><div class="eyebrow">Episode 3</div><h3>The Many Faces of Sadness</h3><p>Explore disappointment, loneliness, melancholy, grief and despair.</p><p style="margin-top:13px"><button class="btn" onclick="showEpisode('episode-3')">Read episode</button></p></div><div class="card"><div class="eyebrow">Episode 4</div><h3>The Kindness Ripple</h3><p>Explore empathy, compassion and the difference a thoughtful action can make.</p><p style="margin-top:13px"><button class="btn" onclick="showEpisode('episode-4')">Read episode</button></p></div><div class="card"><div class="eyebrow">Episode 5</div><h3>The Message That Was Never Sent</h3><p>Explore disappointment, resentment, self-respect and honest communication.</p><p style="margin-top:13px"><button class="btn" onclick="showEpisode('episode-5')">Read episode</button></p></div><div class="card"><div class="eyebrow">Episode 6</div><h3>The Mystery of the Missing Project</h3><p>Explore suspicion, guilt, shame, evidence, honesty and courage.</p><p style="margin-top:13px"><button class="btn" onclick="showEpisode('episode-6')">Read episode</button></p></div></div></div>
 </section>
-<section id="characters" class="page hidden"><div class="section"><h2>Meet the inner cast</h2><p class="sub">These are imaginative characters representing emotional processes—not literal beings inside the brain.</p><figure class="character-gallery"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
-<title id="title">Ali and the little people inside the heart</title><desc id="desc">Seven gentle illustrated storybook characters: Ali, Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom, on a warm ivory background.</desc>
+<section id="characters" class="page hidden"><div class="section"><h2>Meet the inner cast</h2><p class="sub">These are imaginative characters representing emotional processes—not literal beings inside the brain.</p><figure class="character-gallery"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" role="img" aria-labelledby="ct cd">
+<title id="ct">Ali and the emotion clouds</title><desc id="cd">Ali sits thoughtfully among six expressive cloud-shaped emotions: Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom.</desc>
 <defs>
- <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f7f4e9"/><stop offset="1" stop-color="#eeeadd"/></linearGradient>
- <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8f5e9"/><stop offset="1" stop-color="#e9eadc"/></linearGradient>
+ <linearGradient id="aliShirt" x2="0" y2="1"><stop stop-color="#758b99"/><stop offset="1" stop-color="#526b7a"/></linearGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="10"/></filter>
+ <g id="cloud"><path d="M-104 28 C-128 25 -139 6 -132 -14 C-126 -34 -106 -43 -86 -37 C-82 -70 -52 -87 -24 -70 C-6 -99 37 -94 51 -63 C81 -76 112 -54 109 -25 C139 -14 142 22 117 36 C97 50 75 43 57 45 L-83 45 C-93 43 -101 37 -104 28Z"/></g>
 </defs>
-<rect width="1400" height="520" rx="28" fill="url(#paper)"/>
-<g opacity=".16" fill="#b8b39f"><circle cx="110" cy="85" r="42"/><circle cx="1290" cy="110" r="60"/><circle cx="700" cy="450" r="110"/></g>
-<!-- Ali -->
-<g transform="translate(85 82)">
- <ellipse cx="95" cy="390" rx="75" ry="14" fill="#9a9b8d" opacity=".25"/>
- <path d="M42 205 Q95 170 150 205 L170 350 Q95 380 20 350Z" fill="#667e8c"/>
- <path d="M50 218 L95 285 L140 218 L145 355 L45 355Z" fill="#e6e8df"/>
- <path d="M38 207 Q10 245 15 330 L45 344 L63 252 M150 207 Q180 245 174 330 L145 344 L128 252" fill="#526b7a"/>
- <path d="M48 345 L42 410 L83 410 L95 355 L110 410 L151 410 L143 345" fill="#b39b79"/>
- <path d="M35 410 Q20 425 40 435 L91 435 L88 411 M110 411 L107 435 L160 435 Q179 425 160 410" fill="#555c5a"/>
- <ellipse cx="95" cy="125" rx="62" ry="72" fill="#d99d72"/>
- <path d="M35 120 Q25 45 88 43 Q150 35 158 102 Q134 75 113 83 Q78 53 43 100Z" fill="#3e3835"/>
- <path d="M43 107 Q70 84 88 91 Q115 75 148 103" fill="none" stroke="#3e3835" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="72" cy="130" rx="6" ry="8" fill="#353332"/><ellipse cx="119" cy="130" rx="6" ry="8" fill="#353332"/>
- <path d="M82 158 Q96 169 111 157" fill="none" stroke="#8d5144" stroke-width="4" stroke-linecap="round"/>
- <path d="M30 230 Q8 235 2 278 M160 230 Q184 235 188 278" fill="none" stroke="#d99d72" stroke-width="17" stroke-linecap="round"/>
- <text x="95" y="480" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="700" fill="#46564e">ALI</text>
+<rect width="1400" height="620" rx="28" fill="url(#bg)"/>
+<g opacity=".28" fill="#b8c0a8"><path d="M0 520 Q170 460 320 520 T650 520 T980 520 T1400 510 V620 H0Z"/><circle cx="90" cy="100" r="44"/><circle cx="1300" cy="95" r="62"/></g>
+<!-- Joy cloud -->
+<g transform="translate(210 155)"><ellipse cy="48" rx="125" ry="22" fill="#8d8060" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#f3d77e" stroke="#d8b65e" stroke-width="4"/><path d="M-46 -8 Q-34 -22 -20 -8 M24 -8 Q38 -22 52 -8" fill="none" stroke="#71563d" stroke-width="7" stroke-linecap="round"/><path d="M-34 17 Q0 54 37 17" fill="none" stroke="#9d5e42" stroke-width="8" stroke-linecap="round"/><circle cx="-61" cy="11" r="10" fill="#e8a17b" opacity=".65"/><circle cx="68" cy="11" r="10" fill="#e8a17b" opacity=".65"/><text y="85" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="700" fill="#715b35">JOY</text></g>
+<!-- Anxiety cloud -->
+<g transform="translate(510 145)"><ellipse cy="48" rx="125" ry="22" fill="#687d82" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#b7d0d7" stroke="#829fa9" stroke-width="4"/><path d="M-49 -13 Q-34 -22 -20 -13 M22 -13 Q38 -22 52 -13" fill="none" stroke="#52666c" stroke-width="6" stroke-linecap="round"/><circle cx="-32" cy="8" r="8" fill="#35464b"/><circle cx="34" cy="8" r="8" fill="#35464b"/><path d="M-16 35 Q0 22 16 35" fill="none" stroke="#8d625e" stroke-width="6" stroke-linecap="round"/><path d="M-80 -66 Q-97 -89 -80 -104 M82 -63 Q100 -87 86 -103" fill="none" stroke="#829fa9" stroke-width="5" stroke-linecap="round"/><text y="85" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#526d77">ANXIETY</text></g>
+<!-- Anger cloud -->
+<g transform="translate(1190 155)"><ellipse cy="48" rx="125" ry="22" fill="#90634f" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#d98c70" stroke="#b86b56" stroke-width="4"/><path d="M-52 -15 L-19 -5 M52 -15 L19 -5" stroke="#62413a" stroke-width="9" stroke-linecap="round"/><circle cx="-31" cy="10" r="8" fill="#473633"/><circle cx="31" cy="10" r="8" fill="#473633"/><path d="M-26 39 Q0 14 26 39" fill="none" stroke="#75463e" stroke-width="7" stroke-linecap="round"/><path d="M-110 -65 l-20 -22 M0 -99 v-28 M110 -65 l20 -22" stroke="#c7795d" stroke-width="7" stroke-linecap="round"/><text y="85" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#8b4f42">ANGER</text></g>
+<!-- Sadness cloud -->
+<g transform="translate(205 420)"><ellipse cy="48" rx="125" ry="22" fill="#637a90" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#9fb4c5" stroke="#7f98aa" stroke-width="4"/><path d="M-48 -10 Q-34 -1 -20 -10 M20 -10 Q35 -1 49 -10" fill="none" stroke="#536b7e" stroke-width="7" stroke-linecap="round"/><circle cx="-31" cy="10" r="7" fill="#344956"/><circle cx="31" cy="10" r="7" fill="#344956"/><path d="M-22 38 Q0 19 22 38" fill="none" stroke="#76565b" stroke-width="7" stroke-linecap="round"/><path d="M-75 51 Q-86 67 -75 80 Q-64 67 -75 51 M72 48 Q61 64 72 77 Q83 64 72 48" fill="#78a9c0"/><text y="104" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#526b7d">SADNESS</text></g>
+<!-- Jealousy cloud: smoky plum, not green -->
+<g transform="translate(1190 420)"><ellipse cy="48" rx="125" ry="22" fill="#655264" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#b19aaa" stroke="#806d82" stroke-width="4"/><path d="M-52 -13 L-20 -5 M52 -13 L20 -5" stroke="#554452" stroke-width="8" stroke-linecap="round"/><circle cx="-31" cy="10" r="8" fill="#403541"/><circle cx="31" cy="10" r="8" fill="#403541"/><path d="M-20 38 Q0 23 20 38" fill="none" stroke="#684b5d" stroke-width="7" stroke-linecap="round"/><path d="M-88 -61 Q-65 -75 -45 -61 M88 -61 Q65 -75 45 -61" fill="none" stroke="#806d82" stroke-width="5" stroke-linecap="round"/><text y="104" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#69556c">JEALOUSY</text></g>
+<!-- Wisdom cloud -->
+<g transform="translate(510 430)"><ellipse cy="48" rx="125" ry="22" fill="#7b6c8b" opacity=".12" filter="url(#softShadow)"/><use href="#cloud" fill="#d0c5dc" stroke="#a398b5" stroke-width="4"/><circle cx="-31" cy="5" r="22" fill="none" stroke="#756987" stroke-width="5"/><circle cx="31" cy="5" r="22" fill="none" stroke="#756987" stroke-width="5"/><path d="M-9 5 H9" stroke="#756987" stroke-width="5"/><circle cx="-31" cy="5" r="6" fill="#403a4c"/><circle cx="31" cy="5" r="6" fill="#403a4c"/><path d="M-20 35 Q0 53 20 35" fill="none" stroke="#806274" stroke-width="6" stroke-linecap="round"/><text y="104" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="700" fill="#706181">WISDOM</text></g>
+<!-- Ali seated at centre -->
+<g transform="translate(700 300)">
+ <ellipse cx="0" cy="230" rx="130" ry="20" fill="#777a69" opacity=".16"/>
+ <path d="M-88 100 Q-5 55 83 100 L115 230 L-112 230Z" fill="url(#aliShirt)"/>
+ <path d="M-45 96 L0 165 L45 96" fill="#e7e8df"/>
+ <path d="M-70 210 L-82 252 L-18 252 L-5 220 M18 220 L32 252 L93 252 L76 210" fill="#b39b79"/>
+ <ellipse cx="0" cy="45" rx="74" ry="86" fill="#d99d72"/>
+ <path d="M-73 40 Q-86 -48 -12 -57 Q62 -76 77 10 Q46 -23 18 -13 Q-25 -37 -68 18Z" fill="#3e3835"/>
+ <path d="M-55 23 Q-20 -7 2 6 Q29 -13 58 19" fill="none" stroke="#3e3835" stroke-width="17" stroke-linecap="round"/>
+ <ellipse cx="-26" cy="49" rx="7" ry="9" fill="#353332"/><ellipse cx="27" cy="49" rx="7" ry="9" fill="#353332"/>
+ <path d="M-17 82 Q0 95 18 81" fill="none" stroke="#8d5144" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-98 115 Q-135 150 -114 184 M94 115 Q133 148 114 184" fill="none" stroke="#d99d72" stroke-width="21" stroke-linecap="round"/>
+ <rect x="-75" y="254" width="150" height="42" rx="21" fill="#f7f0dc" stroke="#d2c4a4" stroke-width="2"/><text x="0" y="282" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="800" fill="#49564e">ALI</text>
 </g>
-<!-- Joy -->
-<g transform="translate(285 90)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M42 200 Q90 170 138 200 L160 360 Q90 390 20 360Z" fill="#d9b86e"/>
- <path d="M90 208 L90 360" stroke="#f8e6b0" stroke-width="7"/>
- <path d="M45 210 Q5 250 18 322 M135 210 Q175 250 162 322" fill="none" stroke="#d99d72" stroke-width="17" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q20 60 65 50 Q100 12 145 65 Q167 90 147 125 Q128 82 95 83 Q65 100 32 115Z" fill="#654536"/>
- <g fill="#d9b86e"><circle cx="35" cy="70" r="10"/><circle cx="57" cy="43" r="9"/><circle cx="87" cy="35" r="10"/><circle cx="119" cy="44" r="9"/><circle cx="146" cy="69" r="10"/></g>
- <path d="M62 120 Q69 111 77 120 M105 120 Q113 111 121 120" fill="none" stroke="#40352f" stroke-width="4" stroke-linecap="round"/>
- <path d="M70 151 Q91 174 116 149" fill="none" stroke="#985447" stroke-width="5" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="23" font-weight="700" fill="#79602d">JOY</text>
-</g>
-<!-- Anxiety -->
-<g transform="translate(475 92)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#78969a"/>
- <path d="M50 225 L90 270 L130 225" fill="none" stroke="#d8e3df" stroke-width="8"/>
- <path d="M43 220 Q4 250 17 320 M137 220 Q176 250 163 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q25 50 88 47 Q145 43 150 110 Q120 87 93 91 Q64 79 32 115Z" fill="#52676b"/>
- <path d="M54 115 Q69 105 81 116 M101 116 Q113 105 127 115" fill="none" stroke="#465052" stroke-width="4"/>
- <circle cx="70" cy="133" r="7" fill="#30383a"/><circle cx="112" cy="133" r="7" fill="#30383a"/>
- <path d="M82 158 Q92 151 103 158" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <circle cx="90" cy="133" r="47" fill="none" stroke="#56686a" stroke-width="5"/>
- <path d="M90 133 L90 133 M43 133 H137" stroke="#56686a" stroke-width="4"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#49666a">ANXIETY</text>
-</g>
-<!-- Anger -->
-<g transform="translate(665 90)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#b9785e"/>
- <path d="M45 215 Q15 260 20 320 M135 215 Q165 260 160 320" fill="none" stroke="#c98d6b" stroke-width="18" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#c98d6b"/>
- <path d="M32 100 Q15 65 49 44 L60 70 L84 35 L93 69 L122 37 L125 73 L153 62 Q163 90 148 111" fill="#7e493e"/>
- <path d="M54 116 L80 126 M126 116 L100 126" stroke="#493b36" stroke-width="7" stroke-linecap="round"/>
- <circle cx="70" cy="137" r="6" fill="#302d2a"/><circle cx="111" cy="137" r="6" fill="#302d2a"/>
- <path d="M72 166 Q90 151 109 166" fill="none" stroke="#78483e" stroke-width="5" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#8a4e40">ANGER</text>
-</g>
-<!-- Sadness -->
-<g transform="translate(855 92)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M35 205 Q90 175 145 205 L165 360 L15 360Z" fill="#8797a5"/>
- <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M31 115 Q18 45 88 43 Q154 48 149 120 Q132 78 111 84 Q70 67 31 115Z" fill="#526274"/>
- <path d="M55 119 Q68 111 80 119 M100 119 Q113 111 126 119" fill="none" stroke="#465052" stroke-width="4"/>
- <circle cx="69" cy="138" r="6" fill="#30383a"/><circle cx="112" cy="138" r="6" fill="#30383a"/>
- <path d="M78 166 Q91 155 104 166" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <path d="M127 145 Q139 160 127 171 Q115 160 127 145" fill="#91b9c7"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#526779">SADNESS</text>
-</g>
-<!-- Jealousy -->
-<g transform="translate(1045 92)">
- <ellipse cx="90" cy="380" rx="68" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M38 200 Q90 170 142 200 L160 360 L20 360Z" fill="#8b7180"/>
- <path d="M44 220 Q10 250 20 320 M136 220 Q170 250 160 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="90" cy="120" rx="59" ry="67" fill="#d99d72"/>
- <path d="M32 115 Q22 55 88 44 Q151 49 150 115 Q125 81 99 84 Q62 76 32 115Z" fill="#51434d"/>
- <path d="M54 122 L79 117 M101 117 L126 122" stroke="#51434d" stroke-width="5" stroke-linecap="round"/>
- <circle cx="70" cy="137" r="6" fill="#302a30"/><circle cx="111" cy="137" r="6" fill="#30382e"/>
- <path d="M77 165 Q90 157 103 165" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <text x="90" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#67505f">JEALOUSY</text>
-</g>
-<!-- Wisdom -->
-<g transform="translate(1230 88)">
- <ellipse cx="80" cy="382" rx="67" ry="12" fill="#9a9b8d" opacity=".22"/>
- <path d="M32 202 Q80 172 128 202 L150 360 L10 360Z" fill="#9b8ca7"/>
- <path d="M43 220 Q8 250 15 320 M117 220 Q152 250 145 320" fill="none" stroke="#d99d72" stroke-width="16" stroke-linecap="round"/>
- <ellipse cx="80" cy="120" rx="58" ry="67" fill="#d99d72"/>
- <path d="M23 114 Q14 47 80 43 Q145 46 137 115 Q117 83 97 83 Q56 75 23 114Z" fill="#81758f"/>
- <circle cx="59" cy="133" r="20" fill="none" stroke="#675b70" stroke-width="4"/><circle cx="101" cy="133" r="20" fill="none" stroke="#675b70" stroke-width="4"/><path d="M79 133 H81" stroke="#675b70" stroke-width="4"/>
- <circle cx="59" cy="133" r="5" fill="#39333b"/><circle cx="101" cy="133" r="5" fill="#39333b"/>
- <path d="M65 164 Q80 174 95 164" fill="none" stroke="#985447" stroke-width="4" stroke-linecap="round"/>
- <text x="80" y="460" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#74627f">WISDOM</text>
-</g>
+<text x="700" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="35" fill="#536557">The little people inside the heart</text>
+<text x="700" y="584" text-anchor="middle" font-family="system-ui" font-size="18" fill="#667267">Every emotion brings a message. Understanding it helps Ali choose what to do.</text>
 </svg><figcaption>Ali, Joy, Anxiety, Anger, Sadness, Jealousy and Wisdom.</figcaption></figure><div class="grid" id="cast"></div></div></section>
 <section id="studio" class="page hidden"><div class="section"><h2>Expression studio</h2><p class="sub">Choose an emotion and intensity to see a playful character portrait and learn the facial cues. Expressions vary between people; these are illustrative, not diagnostic.</p><div class="card"><label for="emotionPick"><b>Choose an emotion</b></label><select id="emotionPick" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0 18px;font:inherit"><option value="joy">Joy</option><option value="sadness">Sadness</option><option value="anger">Anger</option><option value="fear">Fear</option><option value="surprise">Surprise</option><option value="disgust">Disgust</option><option value="anxiety">Anxiety</option><option value="relief">Relief</option><option value="confusion">Confusion</option><option value="pride">Pride</option></select><label for="intensity"><b>Intensity: <span id="intensityValue">5</span>/10</b></label><input id="intensity" type="range" min="1" max="10" value="5" style="width:100%;accent-color:var(--accent)"><div id="faceCard" class="card" style="margin-top:18px;text-align:center;background:linear-gradient(140deg,#f4f0ff,#fff)"><div id="faceEmoji" style="font-size:100px;line-height:1.5">😊</div><h3 id="faceName">Joy</h3><p id="faceCue">Softened eyes, raised cheeks and a genuine smile.</p><p id="faceVoice" style="font-style:italic;margin-top:12px">“Something good is happening!”</p></div></div><div class="card" style="margin-top:15px"><h3>What might the body communicate?</h3><p id="bodyCue">Open posture, relaxed shoulders and energetic movement.</p></div></div></section>
 <section id="stories" class="page hidden"><div class="reading-tools no-print" role="region" aria-label="Reading tools">
